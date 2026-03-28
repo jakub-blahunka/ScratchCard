@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.jbsoft.scratchcard.presentation.activation.ActivationScreen
 import com.jbsoft.scratchcard.presentation.home.HomeScreen
 import com.jbsoft.scratchcard.presentation.scratch.ScratchScreen
 
@@ -26,8 +27,12 @@ fun NavGraph(navController: NavHostController) {
                 onNavigateBack = { navController.popBackStack() }
             )
         }
-        composable(Screen.Activation.route) {
-
+        composable(Screen.Activation.route) { backStackEntry ->
+            val code = backStackEntry.arguments?.getString("code") ?: ""
+            ActivationScreen(
+                code = code,
+                onNavigateBack = { navController.popBackStack() }
+            )
         }
     }
 }
