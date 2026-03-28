@@ -60,6 +60,7 @@ dependencies {
     
 	implementation(libs.koin.android)
     implementation(libs.koin.androidx.compose)
+    implementation(libs.koin.androidx.workmanager)
     
 	implementation(libs.retrofit)
 	implementation(libs.converter.gson)
@@ -69,6 +70,7 @@ dependencies {
 	implementation(libs.kotlinx.coroutines.core)
 	implementation(libs.logging.interceptor)
 	implementation(libs.google.android.material)
+    implementation(libs.androidx.work.runtime.ktx)
     
 	testImplementation(libs.junit)
 	testImplementation(libs.kotlinx.coroutines.test)
