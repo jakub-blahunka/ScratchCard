@@ -1,5 +1,6 @@
 package com.jbsoft.scratchcard.domain.usecase
 
+import com.jbsoft.scratchcard.domain.dispatcher.TestDispatcherProvider
 import com.jbsoft.scratchcard.domain.model.ScratchCardState
 import com.jbsoft.scratchcard.domain.repository.ScratchCardRepository
 import io.mockk.coVerify
@@ -20,10 +21,16 @@ class ScratchUseCaseTest {
     private val testScope = TestScope()
     private val testDispatcher = StandardTestDispatcher(testScope.testScheduler)
     private lateinit var useCase: ScratchUseCase
+    private lateinit var dispatcherProvider: TestDispatcherProvider
 
     @Before
     fun setUp() {
-        useCase = ScratchUseCase(repository, testDispatcher)
+        dispatcherProvider = TestDispatcherProvider(
+            io = testDispatcher,
+            main = testDispatcher,
+            default = testDispatcher
+        )
+        useCase = ScratchUseCase(repository, dispatcherProvider.io)
     }
 
     @Test

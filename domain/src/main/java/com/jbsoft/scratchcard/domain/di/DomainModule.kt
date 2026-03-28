@@ -1,18 +1,16 @@
 package com.jbsoft.scratchcard.domain.di
 
+import com.jbsoft.scratchcard.domain.dispatcher.DefaultDispatcherProvider
+import com.jbsoft.scratchcard.domain.dispatcher.DispatcherProvider
 import com.jbsoft.scratchcard.domain.usecase.ActivateUseCase
 import com.jbsoft.scratchcard.domain.usecase.GetScratchCardUseCase
 import com.jbsoft.scratchcard.domain.usecase.ScratchUseCase
-import kotlinx.coroutines.Dispatchers
-import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 val domainModule = module {
-    single(named("IO")) { Dispatchers.IO }
-    single(named("Main")) { Dispatchers.Main }
-    single(named("Default")) { Dispatchers.Default }
+    factory<DispatcherProvider> { DefaultDispatcherProvider() }
 
     factory { GetScratchCardUseCase(get()) }
-    factory { ScratchUseCase(get(), get(named("IO"))) }
-    factory { ActivateUseCase(get(), get(named("IO"))) }
+    factory { ScratchUseCase(get(), get<DispatcherProvider>().io) }
+    factory { ActivateUseCase(get(), get<DispatcherProvider>().io) }
 }
