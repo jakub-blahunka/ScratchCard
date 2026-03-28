@@ -5,6 +5,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.jbsoft.scratchcard.presentation.home.HomeScreen
+import com.jbsoft.scratchcard.presentation.scratch.ScratchScreen
 
 @Composable
 fun NavGraph(navController: NavHostController) {
@@ -21,7 +22,9 @@ fun NavGraph(navController: NavHostController) {
             )
         }
         composable(Screen.Scratch.route) {
-
+            ScratchScreen(
+                onNavigateBack = { navController.popBackStack() }
+            )
         }
         composable(Screen.Activation.route) {
 
