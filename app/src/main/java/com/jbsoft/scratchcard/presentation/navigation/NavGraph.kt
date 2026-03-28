@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.jbsoft.scratchcard.presentation.home.HomeScreen
 
 @Composable
 fun NavGraph(navController: NavHostController) {
@@ -12,13 +13,18 @@ fun NavGraph(navController: NavHostController) {
         startDestination = Screen.Main.route
     ) {
         composable(Screen.Main.route) {
-
+            HomeScreen(
+                onNavigateToScratch = { navController.navigate(Screen.Scratch.route) },
+                onNavigateToActivation = { code ->
+                    navController.navigate(Screen.Activation.createRoute(code))
+                }
+            )
         }
         composable(Screen.Scratch.route) {
 
         }
         composable(Screen.Activation.route) {
-            
+
         }
     }
 }
