@@ -1,0 +1,44 @@
+# Built application files
+*.apk
+*.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+**/build/
+*.iml
+
+# Gradle files
+.gradle/
+!gradle-wrapper.jar
+
+# Local configuration file
+local.properties
+
+# Android Studio
+.idea/
+*.iws
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# NDK
+.externalNativeBuild/
+.cxx/
+
+# Captures
+/captures
+
+# Kotlin
+.kotlin/
+
+# Agent / AI
+.agent/
+**/plan.md
+.github/copilot-instructions.md
